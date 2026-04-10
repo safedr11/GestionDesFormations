@@ -9,5 +9,6 @@ public class Role{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long idRole;
+    @Column(nullable = false, unique = true)
     private String nomRole;
 }

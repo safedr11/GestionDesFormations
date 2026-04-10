@@ -1,6 +1,6 @@
 package com.isi.GestionDesFormations.model;
 
-public enum Statut {
+public enum Etat {
     Planifié,
     EnCours,
     Terminée,
