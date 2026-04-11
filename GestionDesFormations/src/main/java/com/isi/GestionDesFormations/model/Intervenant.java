@@ -1,6 +1,11 @@
 package com.isi.GestionDesFormations.model;
 import jakarta.persistence.*;
+import lombok.*;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name="Intervenant")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)

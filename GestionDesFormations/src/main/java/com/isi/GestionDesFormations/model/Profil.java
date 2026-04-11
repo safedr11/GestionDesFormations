@@ -1,5 +1,12 @@
 package com.isi.GestionDesFormations.model;
 import jakarta.persistence.*;
+import lombok.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+
 @Entity
 public class Profil {
     @Id

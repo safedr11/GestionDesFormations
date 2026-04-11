@@ -1,8 +1,13 @@
 package com.isi.GestionDesFormations.model;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table (name= "Role")
 public class Role{
 

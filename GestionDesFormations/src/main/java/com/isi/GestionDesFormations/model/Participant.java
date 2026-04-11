@@ -1,9 +1,13 @@
 package com.isi.GestionDesFormations.model;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.List;
-
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 public class Participant extends Intervenant{
     @ManyToOne(fetch=FetchType.LAZY)
