@@ -14,7 +14,8 @@ public class Utilisateur{
     private String password;
 
     @ManyToOne
-    private Role idRole;
+    @JoinColumn(name="role_id")
+    private Role role;
 
 
 }

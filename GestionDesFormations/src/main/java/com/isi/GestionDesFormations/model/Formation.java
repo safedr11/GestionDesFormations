@@ -9,7 +9,7 @@ import org.hibernate.annotations.Fetch;
 public class Formation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private long idFormation;
     @Column(nullable = false)
     private String titre;
     @Column(nullable = false)
@@ -22,6 +22,10 @@ public class Formation {
 
     @Enumerated(EnumType.STRING)
     private Etat statut;
+
+    @JoinColumn(name="domaine_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Domaine domaine;
 
 
 }

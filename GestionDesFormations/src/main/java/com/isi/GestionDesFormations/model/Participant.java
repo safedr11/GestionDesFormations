@@ -5,13 +5,20 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name="Participant")
 public class Participant extends Intervenant{
     @ManyToOne(fetch=FetchType.LAZY)
-    @JoinColumn(name ="id")
-    private Structure idStructure;
+    @JoinColumn(name ="structure_id")
+    private Structure structure;
     @ManyToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name="id")
-    private List<Formation> idFormation;
+    @JoinTable(
+            name = "Participant_Formation",
+            joinColumns = @JoinColumn(name = "participant_id"),
+            inverseJoinColumns = @JoinColumn(name = "formation_id")
+    )
+    private List<Formation> formation;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="profil_id")
+    private Profil profil;
 
 }

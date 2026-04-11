@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 public class Profil {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+    private long idProfil;
 
     @Column(unique = true, nullable = false)
     private String libelle;

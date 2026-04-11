@@ -3,10 +3,11 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name="Intervenant")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class Intervenant {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private long idIntervenant;
     @Column(nullable = false)
     private String nom;
     @Column(nullable = false)

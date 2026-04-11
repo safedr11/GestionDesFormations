@@ -1,7 +1,7 @@
 package com.isi.GestionDesFormations.model;
 
 import jakarta.persistence.*;
-
+@Entity
 public class Formateur extends Intervenant{
 
     @Enumerated(EnumType.STRING)
@@ -9,7 +9,7 @@ public class Formateur extends Intervenant{
     private Type type;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="id")
-    private Employeur id;
+    @JoinColumn(name="employeur_id")
+    private Employeur employeur;
 
 }
