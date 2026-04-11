@@ -20,16 +20,16 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
 
                         // public routes
-                        .requestMatchers("/public/**").permitAll()
+                        .requestMatchers("/public/admin/**").permitAll()
 
                         // ADMIN full access
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
 
                         // stats only
-                        .requestMatchers("/stats/**").hasRole("RESPONSABLE_CENTRE")
+                        .requestMatchers("/api/stats/**").hasAuthority("RESPONSABLE")
 
                         // business access
-                        .requestMatchers("/api/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/**").hasAnyAuthority("USER", "ADMIN")
 
                         .anyRequest().authenticated()
                 )
@@ -46,7 +46,6 @@ public class SecurityConfig {
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
 
         JwtGrantedAuthoritiesConverter converter = new JwtGrantedAuthoritiesConverter();
-        converter.setAuthorityPrefix("ROLE_");
         converter.setAuthoritiesClaimName("realm_access.roles");
 
         JwtAuthenticationConverter jwtConverter = new JwtAuthenticationConverter();
