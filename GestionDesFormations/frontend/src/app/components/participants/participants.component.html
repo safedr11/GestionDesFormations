@@ -1,0 +1,28 @@
+
+<div style="padding: 2rem;">
+  <h2>Liste des Participants</h2>
+  <div class="card" style="margin-top: 1rem;">
+    <div class="card-body">
+      <table width="100%">
+        <thead>
+          <tr>
+            <td>Nom</td>
+            <td>Prénom</td>
+            <td>Email</td>
+            <td>Téléphone</td>
+            <td>Structure</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of participants">
+            <td>{{p.nom}}</td>
+            <td>{{p.prenom}}</td>
+            <td>{{p.email}}</td>
+            <td>{{p.tel}}</td>
+            <td>{{p.structure?.libelle}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

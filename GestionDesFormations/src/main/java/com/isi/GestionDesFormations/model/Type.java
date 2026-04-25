@@ -1,6 +1,4 @@
 package com.isi.GestionDesFormations.model;
-
 public enum Type {
-    INTERNE,
-    EXTERNE
+    EXTERNE, INTERNE
 }

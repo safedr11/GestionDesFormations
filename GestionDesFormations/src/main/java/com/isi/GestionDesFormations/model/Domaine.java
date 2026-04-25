@@ -1,17 +1,10 @@
 package com.isi.GestionDesFormations.model;
-
 import jakarta.persistence.*;
 import lombok.*;
-
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
 @Entity
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Domaine {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long idDomaine;
-    @Column(unique = true, nullable = false)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String libelle;
 }

@@ -1,18 +1,10 @@
 package com.isi.GestionDesFormations.model;
 import jakarta.persistence.*;
 import lombok.*;
-
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-
 @Entity
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Profil {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long idProfil;
-
-    @Column(unique = true, nullable = false)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String libelle;
 }

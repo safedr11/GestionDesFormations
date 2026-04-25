@@ -1,0 +1,28 @@
+
+<div style="padding: 2rem;">
+  <h2>Liste des Formations</h2>
+  <div class="card" style="margin-top: 1rem;">
+    <div class="card-body">
+      <table width="100%">
+        <thead>
+          <tr>
+            <td>Titre</td>
+            <td>Année</td>
+            <td>Durée (Jours)</td>
+            <td>Budget</td>
+            <td>Statut</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of formations">
+            <td>{{f.titre}}</td>
+            <td>{{f.annee}}</td>
+            <td>{{f.duree}}</td>
+            <td>{{f.budget}} TND</td>
+            <td><span class="status" [ngClass]="f.statut?.toLowerCase()"></span>{{f.statut}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
