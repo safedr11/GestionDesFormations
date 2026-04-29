@@ -2,7 +2,6 @@ package com.isi.GestionDesFormations.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
@@ -22,19 +21,8 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
-            .authorizeHttpRequests(auth -> auth
-                // Auth endpoint — all authenticated users
-                .requestMatchers("/api/auth/**").authenticated()
-                // Admin only
-                .requestMatchers("/api/utilisateurs/**", "/api/domaines/**",
-                        "/api/structures/**", "/api/profils/**", "/api/roles/**").hasRole("ADMIN")
-                // Responsable + Admin
-                .requestMatchers("/api/statistiques/**").hasAnyRole("RESPONSABLE", "ADMIN")
-                // User + Responsable + Admin
-                .requestMatchers("/api/**").hasAnyRole("USER", "RESPONSABLE", "ADMIN")
-                .anyRequest().authenticated()
-            )
-            .httpBasic(Customizer.withDefaults());
+            .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+            .httpBasic(httpBasic -> {});
 
         return http.build();
     }

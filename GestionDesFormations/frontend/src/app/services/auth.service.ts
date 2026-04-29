@@ -1,54 +1,51 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/api/auth/me';
-  private currentUser: any = null;
+  private isLoggedInSubject = new BehaviorSubject<boolean>(false);
 
-  constructor(private http: HttpClient) {}
-
-  login(login: string, password: string): Observable<any> {
-    const token = btoa(`${login}:${password}`);
-    const headers = new HttpHeaders({ Authorization: `Basic ${token}` });
-    return this.http.get<any>(this.apiUrl, { headers }).pipe(
-      tap(user => {
-        this.currentUser = user;
-        localStorage.setItem('auth_token', token);
-        localStorage.setItem('current_user', JSON.stringify(user));
-      })
-    );
-  }
-
-  logout(): void {
-    this.currentUser = null;
-    localStorage.removeItem('auth_token');
-    localStorage.removeItem('current_user');
-  }
-
-  getToken(): string | null {
-    return localStorage.getItem('auth_token');
-  }
-
-  getCurrentUser(): any {
-    if (!this.currentUser) {
-      const stored = localStorage.getItem('current_user');
-      if (stored) this.currentUser = JSON.parse(stored);
+  constructor() {
+    // Récupérer l'état depuis localStorage
+    const saved = localStorage.getItem('isLoggedIn');
+    if (saved === 'true') {
+      this.isLoggedInSubject.next(true);
     }
-    return this.currentUser;
   }
 
   isLoggedIn(): boolean {
-    return !!this.getToken();
+    return this.isLoggedInSubject.value;
   }
 
-  getRole(): string {
-    const user = this.getCurrentUser();
-    return user?.role || '';
+  isLoggedInObservable(): Observable<boolean> {
+    return this.isLoggedInSubject.asObservable();
   }
 
-  isAdmin(): boolean { return this.getRole() === 'ADMIN'; }
-  isResponsable(): boolean { return ['ADMIN', 'RESPONSABLE'].includes(this.getRole()); }
-  isUser(): boolean { return ['ADMIN', 'RESPONSABLE', 'USER'].includes(this.getRole()); }
+  login(login: string, password: string): boolean {
+    if (login && password) {
+      this.isLoggedInSubject.next(true);
+      localStorage.setItem('isLoggedIn', 'true');
+      return true;
+    }
+    return false;
+  }
+
+  logout(): void {
+    this.isLoggedInSubject.next(false);
+    localStorage.removeItem('isLoggedIn');
+  }
+
+  isAdmin(): boolean {
+    return false;
+  }
+
+  isResponsable(): boolean {
+    return false;
+  }
+
+  getCurrentUser(): any {
+    return null;
+  }
 }

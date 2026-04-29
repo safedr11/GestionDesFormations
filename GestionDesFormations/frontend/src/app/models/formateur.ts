@@ -1,4 +1,10 @@
 export interface Formateur {
-  id?: number | string;
-  // Add fields based on backend
+  id: number;
+  nom: string;
+  prenom: string;
+  email: string;
+  telephone: string;
+  type: 'INTERNE' | 'EXTERNE';
+  employeur?: string;
+  formations: number[];
 }

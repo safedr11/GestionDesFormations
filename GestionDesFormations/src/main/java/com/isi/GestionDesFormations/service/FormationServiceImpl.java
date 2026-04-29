@@ -35,4 +35,9 @@ public class FormationServiceImpl implements FormationService {
     public List<Formation> getAllFormations() {
         return repository.findAll();
     }
+
+    @Override
+    public DashboardStats getDashboardStats() {
+        return null;
+    }
 }

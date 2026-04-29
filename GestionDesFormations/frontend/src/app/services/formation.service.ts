@@ -7,27 +7,27 @@ import { Formation } from '../models/formation';
   providedIn: 'root'
 })
 export class FormationService {
-  private apiUrl = 'http://localhost:8080/api/formations';
+  private readonly apiUrl = 'http://localhost:8080/api/formations';
 
   constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Formation[]> {
+  getFormations(): Observable<Formation[]> {
     return this.http.get<Formation[]>(this.apiUrl);
   }
 
-  getById(id: number | string): Observable<Formation> {
-    return this.http.get<Formation>(`${this.apiUrl}/${id}`);
+  getAllFormations(): Observable<Formation[]> {
+    return this.getFormations();
   }
 
-  create(data: Formation): Observable<Formation> {
-    return this.http.post<Formation>(this.apiUrl, data);
+  addFormation(formation: Formation): Observable<Formation> {
+    return this.http.post<Formation>(this.apiUrl, formation);
   }
 
-  update(id: number | string, data: Formation): Observable<Formation> {
-    return this.http.put<Formation>(this.apiUrl, data);
+  updateFormation(formation: Formation): Observable<Formation> {
+    return this.http.put<Formation>(this.apiUrl, formation);
   }
 
-  delete(id: number | string): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/${id}`);
+  deleteFormation(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

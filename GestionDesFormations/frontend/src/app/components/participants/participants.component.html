@@ -1,28 +1,85 @@
+<div class="section-header">
+  <div class="section-title">Gestion des participants</div>
+  <button class="btn btn-primary" (click)="ajouterParticipant()">+ Ajouter</button>
+</div>
 
-<div style="padding: 2rem;">
-  <h2>Liste des Participants</h2>
-  <div class="card" style="margin-top: 1rem;">
-    <div class="card-body">
-      <table width="100%">
-        <thead>
-          <tr>
-            <td>Nom</td>
-            <td>Pr�nom</td>
-            <td>Email</td>
-            <td>T�l�phone</td>
-            <td>Structure</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let p of participants">
-            <td>{{p.nom}}</td>
-            <td>{{p.prenom}}</td>
-            <td>{{p.email}}</td>
-            <td>{{p.tel}}</td>
-            <td>{{p.structure?.libelle}}</td>
-          </tr>
-        </tbody>
-      </table>
+<!-- Modal Formulaire -->
+<div class="modal-overlay" *ngIf="showFormModal" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h3>{{ editMode ? 'Modifier' : 'Nouveau' }} Participant</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nom *</label>
+        <input class="form-control" [(ngModel)]="formData.nom" placeholder="Ben Ali">
+      </div>
+      <div class="form-group">
+        <label>Prénom *</label>
+        <input class="form-control" [(ngModel)]="formData.prenom" placeholder="Mohamed">
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input class="form-control" [(ngModel)]="formData.email" placeholder="email@domaine.tn">
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input class="form-control" [(ngModel)]="formData.telephone" placeholder="+216 XX XXX XXX">
+      </div>
+      <div class="form-group">
+        <label>Structure *</label>
+        <select class="form-control" [(ngModel)]="formData.structure">
+          <option>Direction Générale</option>
+          <option>RH</option>
+          <option>Finance</option>
+          <option>Informatique</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Profil *</label>
+        <select class="form-control" [(ngModel)]="formData.profil">
+          <option>Cadre</option>
+          <option>Agent de maîtrise</option>
+          <option>Technicien</option>
+          <option>Employé</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-outline" (click)="closeModal()">Annuler</button>
+      <button class="btn btn-primary" (click)="enregistrerParticipant()">Enregistrer</button>
     </div>
   </div>
+</div>
+
+<div class="section-header">
+  <div class="section-title">Liste des participants ({{ participants.length }})</div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+    <tr>
+      <th>Nom complet</th>
+      <th>Email</th>
+      <th>Structure</th>
+      <th>Profil</th>
+      <th>Formations</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let p of participants">
+      <td><strong>{{ p.prenom }} {{ p.nom }}</strong></td>
+      <td>{{ p.email }}</td>
+      <td><span class="badge" [ngClass]="getStructureClass(p.structure)">{{ p.structure }}</span></td>
+      <td>{{ p.profil }}</td>
+      <td><span class="stat-pill">{{ p.formations.length }} formations</span></td>
+      <td>
+        <div class="action-group">
+          <button class="btn btn-outline btn-sm" (click)="modifier(p)">✏️</button>
+          <button class="btn btn-danger btn-sm" (click)="supprimer(p.id)">🗑</button>
+        </div>
+      </td>
+    </tr>
+    </tbody>
+  </table>
 </div>

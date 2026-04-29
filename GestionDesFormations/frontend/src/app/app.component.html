@@ -1,40 +1,7 @@
-
-<div class="dashboard-container">
-  <aside class="sidebar">
-    <div class="logo">
-      <h2>Excellent Training</h2>
-    </div>
-    <ul class="nav-links">
-      <li routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-        <a routerLink="/"><i class="fas fa-home"></i> Dashboard</a>
-      </li>
-      <li routerLinkActive="active">
-        <a routerLink="/formations"><i class="fas fa-chalkboard-teacher"></i> Formations</a>
-      </li>
-      <li routerLinkActive="active">
-        <a routerLink="/participants"><i class="fas fa-users"></i> Participants</a>
-      </li>
-      <li><a href="#"><i class="fas fa-user-tie"></i> Formateurs</a></li>
-      <li><a href="#"><i class="fas fa-chart-pie"></i> Statistiques</a></li>
-    </ul>
-  </aside>
-
-  <main class="main-content">
-    <header>
-      <div class="search-wrapper">
-        <i class="fas fa-search"></i>
-        <input type="search" placeholder="Search...">
-      </div>
-      <div class="user-wrapper">
-        <img src="https://ui-avatars.com/api/?name=Admin&background=random" width="40px" height="40px" alt="">
-        <div>
-          <h4>Admin User</h4>
-          <small>Administrateur</small>
-        </div>
-      </div>
-    </header>
-
-    <!-- Router Outlet for dynamic content -->
+<!-- Version temporaire pour tester -->
+<div class="app">
+  <app-sidebar></app-sidebar>
+  <main class="main">
     <router-outlet></router-outlet>
   </main>
 </div>

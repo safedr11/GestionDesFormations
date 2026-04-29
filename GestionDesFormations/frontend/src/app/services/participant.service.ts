@@ -7,27 +7,23 @@ import { Participant } from '../models/participant';
   providedIn: 'root'
 })
 export class ParticipantService {
-  private apiUrl = 'http://localhost:8080/api/participants';
+  private readonly apiUrl = 'http://localhost:8080/api/participants';
 
   constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Participant[]> {
+  getParticipants(): Observable<Participant[]> {
     return this.http.get<Participant[]>(this.apiUrl);
   }
 
-  getById(id: number | string): Observable<Participant> {
-    return this.http.get<Participant>(`${this.apiUrl}/${id}`);
+  addParticipant(participant: Participant): Observable<Participant> {
+    return this.http.post<Participant>(this.apiUrl, participant);
   }
 
-  create(data: Participant): Observable<Participant> {
-    return this.http.post<Participant>(this.apiUrl, data);
+  updateParticipant(participant: Participant): Observable<Participant> {
+    return this.http.put<Participant>(this.apiUrl, participant);
   }
 
-  update(id: number | string, data: Participant): Observable<Participant> {
-    return this.http.put<Participant>(this.apiUrl, data);
-  }
-
-  delete(id: number | string): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/${id}`);
+  deleteParticipant(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

@@ -8,57 +8,57 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [CommonModule, RouterOutlet, RouterModule],
   template: `
-  <div class="dashboard-container">
-    <aside class="sidebar">
-      <div class="logo">
-        <span class="logo-icon">🎓</span>
-        <h2>ExcTraining</h2>
-      </div>
-      <nav class="nav-links">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
-          <i>🏠</i><span>Dashboard</span>
-        </a>
-        <a routerLink="/formations" routerLinkActive="active">
-          <i>📚</i><span>Formations</span>
-        </a>
-        <a routerLink="/participants" routerLinkActive="active">
-          <i>👥</i><span>Participants</span>
-        </a>
-        <a routerLink="/formateurs" routerLinkActive="active">
-          <i>🧑‍🏫</i><span>Formateurs</span>
-        </a>
-        <a routerLink="/statistiques" routerLinkActive="active" *ngIf="isResponsable">
-          <i>📊</i><span>Statistiques</span>
-        </a>
-        <div class="nav-divider" *ngIf="isAdmin"></div>
-        <a routerLink="/domaines" routerLinkActive="active" *ngIf="isAdmin">
-          <i>🏷️</i><span>Domaines</span>
-        </a>
-        <a routerLink="/structures" routerLinkActive="active" *ngIf="isAdmin">
-          <i>🏢</i><span>Structures</span>
-        </a>
-        <a routerLink="/profils" routerLinkActive="active" *ngIf="isAdmin">
-          <i>🎖️</i><span>Profils</span>
-        </a>
-        <a routerLink="/utilisateurs" routerLinkActive="active" *ngIf="isAdmin">
-          <i>⚙️</i><span>Utilisateurs</span>
-        </a>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-info">
-          <div class="user-avatar">{{ userInitial }}</div>
-          <div>
-            <div class="user-name">{{ userName }}</div>
-            <div class="user-role">{{ userRole }}</div>
-          </div>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <span class="logo-icon">🎓</span>
+          <h2>ExcTraining</h2>
         </div>
-        <button class="btn-logout" (click)="logout()" title="Déconnexion">⏻</button>
-      </div>
-    </aside>
-    <main class="main-content">
-      <router-outlet></router-outlet>
-    </main>
-  </div>
+        <nav class="nav-links">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+            <i>🏠</i><span>Dashboard</span>
+          </a>
+          <a routerLink="/formations" routerLinkActive="active">
+            <i>📚</i><span>Formations</span>
+          </a>
+          <a routerLink="/participants" routerLinkActive="active">
+            <i>👥</i><span>Participants</span>
+          </a>
+          <a routerLink="/formateurs" routerLinkActive="active">
+            <i>🧑‍🏫</i><span>Formateurs</span>
+          </a>
+          <a routerLink="/statistiques" routerLinkActive="active" *ngIf="isResponsable">
+            <i>📊</i><span>Statistiques</span>
+          </a>
+          <div class="nav-divider" *ngIf="isAdmin"></div>
+          <a routerLink="/domaines" routerLinkActive="active" *ngIf="isAdmin">
+            <i>🏷️</i><span>Domaines</span>
+          </a>
+          <a routerLink="/structures" routerLinkActive="active" *ngIf="isAdmin">
+            <i>🏢</i><span>Structures</span>
+          </a>
+          <a routerLink="/profils" routerLinkActive="active" *ngIf="isAdmin">
+            <i>🎖️</i><span>Profils</span>
+          </a>
+          <a routerLink="/utilisateurs" routerLinkActive="active" *ngIf="isAdmin">
+            <i>⚙️</i><span>Utilisateurs</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-info">
+            <div class="user-avatar">{{ userInitial }}</div>
+            <div>
+              <div class="user-name">{{ userName }}</div>
+              <div class="user-role">{{ userRole }}</div>
+            </div>
+          </div>
+          <button class="btn-logout" (click)="logout()" title="Déconnexion">⏻</button>
+        </div>
+      </aside>
+      <main class="main-content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
   `,
   styles: [`
     .dashboard-container { display: flex; min-height: 100vh; }
@@ -85,19 +85,33 @@ import { AuthService } from '../../services/auth.service';
 export class LayoutComponent implements OnInit {
   isAdmin = false;
   isResponsable = false;
-  userName = '';
-  userRole = '';
-  userInitial = '';
+  userName = 'Utilisateur';
+  userRole = 'Invité';
+  userInitial = 'U';
 
   constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit() {
-    const user = this.authService.getCurrentUser();
+    this.loadUserInfo();
+  }
+
+  loadUserInfo() {
+    // Récupérer les informations depuis localStorage ou authService
+    const userStr = localStorage.getItem('currentUser');
+    if (userStr) {
+      try {
+        const user = JSON.parse(userStr);
+        this.userName = user.login || user.username || user.name || 'Utilisateur';
+        this.userRole = user.role || 'Utilisateur';
+        this.userInitial = this.userName.charAt(0).toUpperCase();
+      } catch(e) {
+        console.error('Erreur parsing user', e);
+      }
+    }
+
+    // Vérifier les rôles
     this.isAdmin = this.authService.isAdmin();
     this.isResponsable = this.authService.isResponsable();
-    this.userName = user?.login || '';
-    this.userRole = user?.role || '';
-    this.userInitial = this.userName.charAt(0).toUpperCase();
   }
 
   logout() {

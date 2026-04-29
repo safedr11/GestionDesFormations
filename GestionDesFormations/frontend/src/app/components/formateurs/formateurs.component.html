@@ -1,0 +1,70 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <div>
+      <h1>🧑‍🏫 Formateurs</h1>
+      <p>Gestion des formateurs</p>
+    </div>
+    <button class="btn-primary" (click)="openNew()">+ Nouveau formateur</button>
+  </div>
+
+  <!-- FICHE FORMATEUR - MODAL -->
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>{{ editMode ? 'Modifier' : 'Nouveau' }} Formateur</h3>
+      <form (ngSubmit)="save()">
+        <div class="form-row">
+          <div class="fg"><label>Nom *</label><input type="text" [(ngModel)]="form.nom" name="nom" required></div>
+          <div class="fg"><label>Prénom *</label><input type="text" [(ngModel)]="form.prenom" name="prenom" required></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Email *</label><input type="email" [(ngModel)]="form.email" name="email" required></div>
+          <div class="fg"><label>Téléphone</label><input type="text" [(ngModel)]="form.tel" name="tel"></div>
+        </div>
+        <div class="form-row">
+          <div class="fg">
+            <label>Type *</label>
+            <select [(ngModel)]="form.type" name="type">
+              <option value="INTERNE">Interne</option>
+              <option value="EXTERNE">Externe</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Employeur</label>
+            <input type="text" [(ngModel)]="form.employeur" name="employeur" placeholder="Nom de l'employeur">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-sec" (click)="closeForm()">Annuler</button>
+          <button type="submit" class="btn-primary">{{ editMode ? 'Modifier' : 'Enregistrer' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LISTE DES FORMATEURS -->
+  <div class="card">
+    <input class="search" type="text" [(ngModel)]="q" placeholder="🔍 Rechercher...">
+    <table>
+      <thead>
+      <tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th><th>Type</th><th>Employeur</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let f of filtered()">
+        <td><strong>{{ f.nom }}</strong></td>
+        <td>{{ f.prenom }}</td>
+        <td>{{ f.email }}</td>
+        <td>{{ f.tel }}</td>
+        <td><span class="badge" [class]="f.type==='INTERNE' ? 'b-int' : 'b-ext'">{{ f.type }}</span></td>
+        <td>{{ f.employeur || '-' }}穷
+        <td class="acts">
+          <button (click)="edit(f)">✏️</button>
+          <button (click)="del(f.id)">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="filtered().length === 0">
+        <td colspan="7" class="empty">Aucun formateur</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

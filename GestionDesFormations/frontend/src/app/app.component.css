@@ -1,0 +1,18 @@
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.main {
+  grid-column: 2;
+  padding: 24px;
+  background: var(--bg);
+  overflow: auto;
+}
+
+:host {
+  display: block;
+  height: 100%;
+}

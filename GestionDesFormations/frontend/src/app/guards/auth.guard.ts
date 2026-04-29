@@ -1,27 +1,22 @@
-import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { Injectable } from '@angular/core';
+import { CanActivate, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
-export const authGuard: CanActivateFn = (route, state) => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
-  if (auth.isLoggedIn()) return true;
-  router.navigate(['/login']);
-  return false;
-};
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthGuard implements CanActivate {
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
-export const adminGuard: CanActivateFn = (route, state) => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
-  if (auth.isAdmin()) return true;
-  router.navigate(['/']);
-  return false;
-};
+  canActivate(): boolean {
+    if (this.authService.isLoggedIn()) {
+      return true;
+    }
 
-export const responsableGuard: CanActivateFn = (route, state) => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
-  if (auth.isResponsable()) return true;
-  router.navigate(['/']);
-  return false;
-};
+    this.router.navigate(['/login']);
+    return false;
+  }
+}

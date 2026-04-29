@@ -1,65 +1,164 @@
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-accent" style="background:#1E40AF"></div>
+    <div class="kpi-label">Formations</div>
+    <div class="kpi-value">{{formations.length}}</div>
+    <div class="kpi-meta"><span class="kpi-up">↑ 4</span> vs l'an dernier</div>
+    <div class="kpi-icon" style="background:#EFF6FF">📚</div>
+  </div>
 
-    <div class="cards">
-      <div class="card-single">
-        <div>
-          <h1 *ngIf="statsGlobal">{{statsGlobal.totalFormations || 0}}</h1>
-          <h1 *ngIf="!statsGlobal">...</h1>
-          <span>Total Formations</span>
-        </div>
-        <div><i class="fas fa-book-open"></i></div>
-      </div>
+  <div class="kpi-card">
+    <div class="kpi-accent" style="background:#10B981"></div>
+    <div class="kpi-label">Budget total</div>
+    <div class="kpi-value">{{totalBudget}}K</div>
+    <div class="kpi-meta"><span class="kpi-up">↑ 12%</span> utilisé : {{budgetUtilisation}}%</div>
+    <div class="kpi-icon" style="background:#ECFDF5">💰</div>
+  </div>
 
-      <div class="card-single">
-        <div>
-          <h1 *ngIf="statsGlobal">{{statsGlobal.totalInscriptions || 0}}</h1>
-          <h1 *ngIf="!statsGlobal">...</h1>
-          <span>Inscriptions</span>
-        </div>
-        <div><i class="fas fa-clipboard-list"></i></div>
-      </div>
+  <!-- Carte Participants - Affichage uniquement si >= 4 -->
+  <div class="kpi-card" *ngIf="participants.length >= 4">
+    <div class="kpi-accent" style="background:#F59E0B"></div>
+    <div class="kpi-label">Participants</div>
+    <div class="kpi-value">{{participants.length}}</div>
+    <div class="kpi-meta"><span class="kpi-up">↑ 11</span> ce trimestre</div>
+    <div class="kpi-icon" style="background:#FFFBEB">👥</div>
+  </div>
 
-      <div class="card-single">
-        <div>
-          <h1>12</h1>
-          <span>Domaines</span>
-        </div>
-        <div><i class="fas fa-layer-group"></i></div>
+  <div class="kpi-card">
+    <div class="kpi-accent" style="background:#8B5CF6"></div>
+    <div class="kpi-label">Formateurs</div>
+    <div class="kpi-value">18</div>
+    <div class="kpi-meta">Internes : 11 · Externes : 7</div>
+    <div class="kpi-icon" style="background:#F5F3FF">🎓</div>
+  </div>
+</div>
+
+<!-- Section Graphiques existants -->
+<div class="charts-row">
+  <div class="card">
+    <div class="section-header">
+      <div class="section-title">Formations par domaine</div>
+      <span class="badge badge-blue">2025</span>
+    </div>
+    <div class="chart-bars">
+      <div *ngFor="let item of barData" class="bar-wrap">
+        <div class="bar-val">{{item.val}}</div>
+        <div class="bar-body" [style.height.%]="(item.val / maxVal) * 100" [style.background]="item.color"></div>
+        <div class="bar-label">{{item.label}}</div>
       </div>
     </div>
+    <div class="chart-footer">
+      <div>Total formations : <strong>{{formations.length}}</strong></div>
+      <div>Budget moyen : <strong>{{budgetMoyen}} DT</strong></div>
+    </div>
+  </div>
 
-    <div class="recent-grid">
-      <div class="projects">
-        <div class="card">
-          <div class="card-header">
-            <h3>Formations R�centes</h3>
-            <button>Voir tout <span class="fas fa-arrow-right"></span></button>
-          </div>
-          <div class="card-body">
-            <div class="table-responsive">
-              <table width="100%">
-                <thead>
-                  <tr>
-                    <td>Titre</td>
-                    <td>Domaine</td>
-                    <td>Status</td>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let formation of formations">
-                    <td>{{formation.titre}}</td>
-                    <td>{{formation.domaine?.libelle}}</td>
-                    <td>
-                      <span class="status" [ngClass]="formation.statut?.toLowerCase()"></span>
-                      {{formation.statut}}
-                    </td>
-                  </tr>
-                  <tr *ngIf="formations.length === 0">
-                    <td colspan="3" class="text-center">Aucune formation trouv�e.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+  <div class="card">
+    <div class="section-header">
+      <div class="section-title">Répartition formateurs</div>
+    </div>
+    <div class="donut-wrap">
+      <svg viewBox="0 0 80 80" width="110" height="110">
+        <circle cx="40" cy="40" r="28" fill="none" stroke="#EFF6FF" stroke-width="14"/>
+        <circle cx="40" cy="40" r="28" fill="none" stroke="#1E40AF" stroke-width="14" stroke-dasharray="105 70" stroke-dashoffset="-17"/>
+        <circle cx="40" cy="40" r="28" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="62 113" stroke-dashoffset="-122"/>
+        <text x="40" y="37" text-anchor="middle" font-size="9" fill="#64748B">Total</text>
+        <text x="40" y="47" text-anchor="middle" font-size="12" font-weight="600" fill="#1E293B">18</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#1E40AF"></div>
+        <span>Internes — 11 (61%)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#10B981"></div>
+        <span>Externes — 7 (39%)</span>
       </div>
     </div>
+    <div class="insight-card">
+      <div class="insight-label">Taux inscription moyen</div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="tauxInscription"></div>
+      </div>
+      <div class="insight-value">{{tauxInscription}}% des places occupées</div>
+    </div>
+  </div>
+</div>
+
+<!-- Nouveaux graphiques : Chiffre d'affaires par période -->
+<div class="card" style="margin-bottom: 22px;">
+  <div class="section-header">
+    <div class="section-title">📊 Chiffre d'affaires par période</div>
+    <div class="filters" style="gap: 10px;">
+      <input type="date" [(ngModel)]="dateDebut" class="filter-select" style="width: auto;">
+      <input type="date" [(ngModel)]="dateFin" class="filter-select" style="width: auto;">
+      <button class="btn btn-primary btn-sm" (click)="calculerCA()">Filtrer</button>
+    </div>
+  </div>
+  <div class="chart-bars" style="height: 200px;">
+    <div *ngFor="let item of caData" class="bar-wrap">
+      <div class="bar-val">{{item.montant}}K</div>
+      <div class="bar-body" [style.height.%]="(item.montant / caMax) * 100" style="background: #1E40AF;"></div>
+      <div class="bar-label">{{item.periode}}</div>
+    </div>
+    <div *ngIf="caData.length === 0" style="text-align: center; width: 100%; color: #64748B; padding: 20px;">
+      Sélectionnez une période pour voir le chiffre d'affaires
+    </div>
+  </div>
+  <div class="chart-footer" *ngIf="caTotal > 0">
+    <div>CA Total : <strong>{{caTotal}} DT</strong></div>
+  </div>
+</div>
+
+<!-- Nouveau graphique : Participants par formation -->
+<div class="card" style="margin-bottom: 22px;">
+  <div class="section-header">
+    <div class="section-title">👥 Nombre de participants par formation</div>
+  </div>
+  <div class="chart-bars" style="height: 200px;">
+    <div *ngFor="let item of participantsParFormation" class="bar-wrap">
+      <div class="bar-val">{{item.nbParticipants}}</div>
+      <div class="bar-body" [style.height.%]="(item.nbParticipants / maxParticipants) * 100" [style.background]="item.couleur"></div>
+      <div class="bar-label">{{item.titre | slice:0:10}}</div>
+    </div>
+    <div *ngIf="participantsParFormation.length === 0" style="text-align: center; width: 100%; color: #64748B; padding: 20px;">
+      Aucune formation disponible
+    </div>
+  </div>
+  <div class="chart-footer" *ngIf="participantsParFormation.length > 0">
+    <div>Total participants : <strong>{{totalParticipantsFormations}}</strong></div>
+  </div>
+</div>
+
+<!-- Tableau Formations récentes -->
+<div class="section-header">
+  <div class="section-title">Formations récentes</div>
+  <button class="btn btn-outline btn-sm" routerLink="/formations">Voir toutes →</button>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+    <tr>
+      <th>Titre</th>
+      <th>Domaine</th>
+      <th>Formateur</th>
+      <th>Budget</th>
+      <th>Statut</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let formation of formations.slice(0,3)">
+      <td><strong>{{formation.titre}}</strong>穷
+      <td><span class="badge" [ngClass]="getBadgeClass(formation.domaine)">{{formation.domaine}}</span></td>
+      <td>{{formation.formateur}}</td>
+      <td>{{formation.budget | number}} DT</td>
+      <td><span class="badge" [ngClass]="getStatusClass(formation.statut)">{{formation.statut}}</span></td>
+    </tr>
+    <tr *ngIf="formations.length === 0">
+      <td colspan="5" class="empty" style="text-align: center; padding: 20px;">Aucune formation disponible</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

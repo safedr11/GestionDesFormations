@@ -1,26 +1,34 @@
-import { Routes } from '@angular/router';
-import { authGuard, adminGuard, responsableGuard } from './guards/auth.guard';
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { FormationsComponent } from './components/formations/formations.component';
+import { ParticipantsComponent } from './components/participants/participants.component';
+import { FormateursComponent } from './components/formateurs/formateurs.component';
+import { DomainesComponent } from './components/domaines/domaines.component';
+import { StructuresComponent } from './components/structures/structures.component';
+import { ProfilsComponent } from './components/profils/profils.component';
+import { UtilisateursComponent } from './components/utilisateurs/utilisateurs.component';
+import { StatistiquesComponent } from './components/statistiques/statistiques.component';
+import { LoginComponent } from './components/login/login.component';
+import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  {
-    path: 'login',
-    loadComponent: () => import('./components/login/login.component').then(m => m.LoginComponent)
-  },
-  {
-    path: '',
-    canActivate: [authGuard],
-    loadComponent: () => import('./components/layout/layout.component').then(m => m.LayoutComponent),
-    children: [
-      { path: '', loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent) },
-      { path: 'formations',    loadComponent: () => import('./components/formations/formations.component').then(m => m.FormationsComponent) },
-      { path: 'participants',  loadComponent: () => import('./components/participants/participants.component').then(m => m.ParticipantsComponent) },
-      { path: 'formateurs',   loadComponent: () => import('./components/formateurs/formateurs.component').then(m => m.FormateursComponent) },
-      { path: 'statistiques', loadComponent: () => import('./components/statistiques/statistiques.component').then(m => m.StatistiquesComponent), canActivate: [responsableGuard] },
-      { path: 'domaines',     loadComponent: () => import('./components/domaines/domaines.component').then(m => m.DomainesComponent), canActivate: [adminGuard] },
-      { path: 'structures',   loadComponent: () => import('./components/structures/structures.component').then(m => m.StructuresComponent), canActivate: [adminGuard] },
-      { path: 'profils',      loadComponent: () => import('./components/profils/profils.component').then(m => m.ProfilsComponent), canActivate: [adminGuard] },
-      { path: 'utilisateurs', loadComponent: () => import('./components/utilisateurs/utilisateurs.component').then(m => m.UtilisateursComponent), canActivate: [adminGuard] },
-    ]
-  },
-  { path: '**', redirectTo: '' }
+  { path: 'login', component: LoginComponent },
+  { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
+  { path: 'formations', component: FormationsComponent, canActivate: [AuthGuard] },
+  { path: 'participants', component: ParticipantsComponent, canActivate: [AuthGuard] },
+  { path: 'formateurs', component: FormateursComponent, canActivate: [AuthGuard] },
+  { path: 'domaines', component: DomainesComponent, canActivate: [AuthGuard] },
+  { path: 'structures', component: StructuresComponent, canActivate: [AuthGuard] },
+  { path: 'profils', component: ProfilsComponent, canActivate: [AuthGuard] },
+  { path: 'utilisateurs', component: UtilisateursComponent, canActivate: [AuthGuard] },
+  { path: 'statistiques', component: StatistiquesComponent, canActivate: [AuthGuard] },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: '**', redirectTo: '/dashboard' }
 ];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }

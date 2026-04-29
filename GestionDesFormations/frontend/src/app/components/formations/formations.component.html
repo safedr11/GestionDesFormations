@@ -1,28 +1,70 @@
+<div class="section-header">
+  <div class="filters">
+    <select class="filter-select" [(ngModel)]="anneeFilter">
+      <option value="all">Toutes les années</option>
+      <option value="2025">2025</option>
+      <option value="2024">2024</option>
+    </select>
+    <select class="filter-select" [(ngModel)]="domaineFilter">
+      <option value="all">Tous les domaines</option>
+      <option value="Management">Management</option>
+      <option value="Informatique">Informatique</option>
+      <option value="Langues">Langues</option>
+      <option value="RH">RH</option>
+    </select>
+  </div>
+  <button class="btn btn-primary" (click)="nouvelleFormation()">+ Nouvelle formation</button>
+</div>
 
-<div style="padding: 2rem;">
-  <h2>Liste des Formations</h2>
-  <div class="card" style="margin-top: 1rem;">
-    <div class="card-body">
-      <table width="100%">
-        <thead>
-          <tr>
-            <td>Titre</td>
-            <td>Ann�e</td>
-            <td>Dur�e (Jours)</td>
-            <td>Budget</td>
-            <td>Statut</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let f of formations">
-            <td>{{f.titre}}</td>
-            <td>{{f.annee}}</td>
-            <td>{{f.duree}}</td>
-            <td>{{f.budget}} TND</td>
-            <td><span class="status" [ngClass]="f.statut?.toLowerCase()"></span>{{f.statut}}</td>
-          </tr>
-        </tbody>
-      </table>
+<div class="table-wrap">
+  <table>
+    <thead>
+    <tr>
+      <th><input type="checkbox"></th>
+      <th>Titre</th>
+      <th>Domaine</th>
+      <th>Formateur</th>
+      <th>Durée</th>
+      <th>Budget</th>
+      <th>Inscrits</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let formation of formationsFiltrees">
+      <td><input type="checkbox"></td>
+      <td>
+        <strong>{{ formation.titre }}</strong>
+        <div class="meta-text">{{ formation.annee }} · {{ formation.duree }}</div>
+      </td>
+      <td><span class="badge" [ngClass]="getBadgeClass(formation.domaine)">{{ formation.domaine }}</span></td>
+      <td>{{ formation.formateur }}</td>
+      <td>{{ formation.duree }}</td>
+      <td>{{ formation.budget | number }} DT</td>
+      <td>
+        <div class="progress-cell">
+          <span class="progress-count">{{ formation.inscrits }}</span>
+          <div class="progress-bar-small">
+            <div class="progress-fill-small" [style.width.%]="(formation.inscrits/formation.capaciteMax)*100" [ngClass]="getProgressClass(formation)"></div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="action-group">
+          <button class="btn btn-outline btn-sm" (click)="inscrire(formation)">Inscrire</button>
+          <button class="btn btn-outline btn-sm" (click)="modifier(formation)">✏️</button>
+          <button class="btn btn-danger btn-sm" (click)="supprimer(formation.id)">🗑</button>
+        </div>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Affichage {{ formationsFiltrees.length }} sur {{ formations.length }} formations</span>
+    <div class="pagination">
+      <button class="page-btn" (click)="pagePrecedente()" [disabled]="pageCourante === 1">‹</button>
+      <button class="page-btn" *ngFor="let p of pages" [class.active]="p === pageCourante" (click)="changerPage(p)">{{ p }}</button>
+      <button class="page-btn" (click)="pageSuivante()" [disabled]="pageCourante === totalPages">›</button>
     </div>
   </div>
 </div>

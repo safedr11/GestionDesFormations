@@ -9,36 +9,36 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-  <div class="login-page">
-    <div class="login-card">
-      <div class="login-logo">
-        <div class="logo-icon">🎓</div>
-        <h1>Excellent Training</h1>
-        <p>Centre de formation Green Building</p>
+    <div class="login-page">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="logo-icon">🎓</div>
+          <h1>Excellent Training</h1>
+          <p>Centre de formation Green Building</p>
+        </div>
+        <form (ngSubmit)="onLogin()" class="login-form">
+          <div class="form-group">
+            <label>Identifiant</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" [(ngModel)]="login" name="login" placeholder="admin ou user" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" [(ngModel)]="password" name="password" placeholder="n'importe quoi" required>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="error">{{ error }}</div>
+          <button type="submit" class="btn-login" [disabled]="loading">
+            <span *ngIf="!loading">Se connecter</span>
+            <span *ngIf="loading">Connexion...</span>
+          </button>
+        </form>
       </div>
-      <form (ngSubmit)="onLogin()" class="login-form">
-        <div class="form-group">
-          <label>Identifiant</label>
-          <div class="input-wrapper">
-            <span class="input-icon">👤</span>
-            <input type="text" [(ngModel)]="login" name="login" placeholder="Votre identifiant" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Mot de passe</label>
-          <div class="input-wrapper">
-            <span class="input-icon">🔒</span>
-            <input type="password" [(ngModel)]="password" name="password" placeholder="Votre mot de passe" required>
-          </div>
-        </div>
-        <div class="error-msg" *ngIf="error">{{ error }}</div>
-        <button type="submit" class="btn-login" [disabled]="loading">
-          <span *ngIf="!loading">Se connecter</span>
-          <span *ngIf="loading">Connexion...</span>
-        </button>
-      </form>
     </div>
-  </div>
   `,
   styles: [`
     .login-page {
@@ -70,7 +70,6 @@ import { AuthService } from '../../services/auth.service';
     .btn-login { width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
     .btn-login:hover { opacity: 0.9; }
     .btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
-
   `]
 })
 export class LoginComponent {
@@ -84,9 +83,21 @@ export class LoginComponent {
   onLogin() {
     this.error = '';
     this.loading = true;
-    this.authService.login(this.login, this.password).subscribe({
-      next: () => { this.loading = false; this.router.navigate(['/']); },
-      error: () => { this.loading = false; this.error = 'Identifiant ou mot de passe incorrect.'; }
-    });
+
+    setTimeout(() => {
+      const success = this.authService.login(this.login, this.password);
+      this.loading = false;
+
+      if (success) {
+        // Forcer la redirection
+        window.location.href = '/dashboard';  // ← Solution temporaire
+        // ou
+        // this.router.navigate(['/dashboard']).then(() => {
+        //   window.location.reload();
+        // });
+      } else {
+        this.error = 'Identifiant ou mot de passe incorrect.';
+      }
+    }, 500);
   }
 }
