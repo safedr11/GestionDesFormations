@@ -21,7 +21,7 @@ import { AuthService } from '../../services/auth.service';
               <path d="M6 12v5c3 3 9 3 12 0v-5"/>
             </svg>
           </div>
-          <h1>Green Building</h1>
+          <h1>Excellent Training</h1>
           <p>Centre de formation Green Building</p>
         </div>
 
