@@ -1,5 +1,6 @@
 package com.isi.GestionDesFormations.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.Date;
@@ -10,9 +11,9 @@ public class Formation {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String titre;
-    private int annee;
-    private int duree;
-    private double budget;
+    private Integer annee;
+    private Integer duree;
+    private Double budget;
     
     @Temporal(TemporalType.DATE)
     private Date dateDebut;
@@ -20,10 +21,11 @@ public class Formation {
     @Temporal(TemporalType.DATE)
     private Date dateFin;
     
-    private int nbPlaces;
+    private Integer nbPlaces;
 
     @Transient
-    private long inscriptionsCount;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Long inscriptionsCount;
 
     @Enumerated(EnumType.STRING)
     private Etat statut;

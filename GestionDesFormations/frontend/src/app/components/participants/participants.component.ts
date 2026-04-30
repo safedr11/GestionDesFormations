@@ -65,6 +65,18 @@ const API = 'http://localhost:8080/api';
                 </select>
               </div>
             </div>
+            <div class="form-row" *ngIf="!editMode">
+              <div class="fg full-width">
+                <label>Assigner à une formation (Optionnel)</label>
+                <select [(ngModel)]="form.formation" name="formation">
+                  <option [ngValue]="null">-- Aucune formation --</option>
+                  <option *ngFor="let f of formations" [ngValue]="f">
+                    {{ f.titre }} ({{ f.dateDebut | date:'dd/MM/yy' }})
+                  </option>
+                </select>
+                <span class="field-hint">Permet d'inscrire le participant directement à une formation à sa création.</span>
+              </div>
+            </div>
             <div class="form-actions">
               <button type="button" class="btn-sec" (click)="closeForm()">Annuler</button>
               <button type="submit" class="btn-primary">{{ editMode ? 'Modifier' : 'Enregistrer' }}</button>
@@ -197,6 +209,8 @@ const API = 'http://localhost:8080/api';
     .req { color: #ef4444; }
     .fg input, .fg select { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 0.9rem; outline: none; transition: all 0.2s; box-sizing: border-box; }
     .fg input:focus, .fg select:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+    .fg.full-width { grid-column: span 2; }
+    .field-hint { display: block; font-size: 0.7rem; color: #94a3b8; margin-top: 0.4rem; font-style: italic; }
     .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
   `]
 })
@@ -204,20 +218,47 @@ export class ParticipantsComponent implements OnInit {
   participants: any[] = [];
   structures: any[] = [];
   profils: any[] = [];
+  formations: any[] = [];
   showForm = false; editMode = false; q = '';
-  form: any = { nom:'', prenom:'', email:'', tel:'', structure:null, profil:null };
+  form: any = { nom:'', prenom:'', email:'', tel:'', structure:null, profil:null, formation:null };
 
   constructor(private http: HttpClient) {}
   ngOnInit() {
     this.load();
     this.http.get<any[]>(`${API}/structures`).subscribe(d => this.structures = d);
     this.http.get<any[]>(`${API}/profils`).subscribe(d => this.profils = d);
+    this.http.get<any[]>(`${API}/formations`).subscribe(d => this.formations = d);
   }
   load() { this.http.get<any[]>(`${API}/participants`).subscribe(d => this.participants = d); }
   filtered() { return this.q ? this.participants.filter(p => (p.nom+p.prenom+p.email).toLowerCase().includes(this.q.toLowerCase())) : this.participants; }
-  openNew() { this.editMode = false; this.form = { nom:'', prenom:'', email:'', tel:'', structure:null, profil:null }; this.showForm = true; }
-  edit(p: any) { this.form = {...p}; this.editMode = true; this.showForm = true; }
-  save() { (this.editMode ? this.http.put(`${API}/participants`, this.form) : this.http.post(`${API}/participants`, this.form)).subscribe(() => { this.load(); this.closeForm(); }); }
+  openNew() { this.editMode = false; this.form = { nom:'', prenom:'', email:'', tel:'', structure:null, profil:null, formation:null }; this.showForm = true; }
+  edit(p: any) { this.form = {...p, formation: null}; this.editMode = true; this.showForm = true; }
+  save() { 
+    if (this.editMode) {
+      this.http.put(`${API}/participants`, this.form).subscribe(() => { this.load(); this.closeForm(); });
+    } else {
+      const selectedFormation = this.form.formation;
+      const participantToSave = { ...this.form };
+      delete participantToSave.formation;
+
+      this.http.post<any>(`${API}/participants`, participantToSave).subscribe(savedParticipant => {
+        if (selectedFormation) {
+          const inscription = {
+            formation: { id: selectedFormation.id },
+            participant: { id: savedParticipant.id },
+            dateInscription: new Date().toISOString()
+          };
+          this.http.post(`${API}/inscriptions`, inscription).subscribe(() => {
+            this.load();
+            this.closeForm();
+          });
+        } else {
+          this.load();
+          this.closeForm();
+        }
+      });
+    }
+  }
   del(id: number) { if (confirm('Supprimer ce participant ?')) this.http.delete(`${API}/participants/${id}`).subscribe(() => this.load()); }
   closeForm() { this.showForm = false; }
 }

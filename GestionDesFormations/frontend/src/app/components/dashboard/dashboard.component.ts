@@ -213,7 +213,7 @@ export class DashboardComponent implements OnInit {
   }
 
   get filteredFormations(): any[] {
-    return this.formations.filter(f => this.getParticipantCount(f.id) > 4);
+    return this.formations.filter(f => this.getParticipantCount(f.id) >= 4);
   }
 
   countByEtat(etat: string): number { return this.etatStats[etat] ?? 0; }

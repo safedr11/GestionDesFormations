@@ -10,4 +10,7 @@ public class Participant extends Intervenant {
     @ManyToOne
     @JoinColumn(name="profil_id")
     private Profil profil;
+
+    @Transient
+    private Long assignedFormationId;
 }

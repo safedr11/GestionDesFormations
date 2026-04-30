@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import java.util.Calendar;
 import java.util.List;
 
 @Service
@@ -30,8 +31,17 @@ public class FormationServiceImpl implements FormationService {
         }
     }
 
+    private void calculateAnnee(Formation entity) {
+        if (entity.getDateDebut() != null) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(entity.getDateDebut());
+            entity.setAnnee(cal.get(Calendar.YEAR));
+        }
+    }
+
     @Override
     public Formation addFormation(Formation entity) {
+        calculateAnnee(entity);
         validateStatut(entity);
         return repository.save(entity);
     }
@@ -47,6 +57,7 @@ public class FormationServiceImpl implements FormationService {
 
     @Override
     public Formation updateFormation(Formation entity) {
+        calculateAnnee(entity);
         validateStatut(entity);
         Formation saved = repository.save(entity);
         saved.setInscriptionsCount(inscriptionRepository.countByFormationId(saved.getId()));

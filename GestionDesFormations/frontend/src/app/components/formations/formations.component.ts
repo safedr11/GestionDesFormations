@@ -45,11 +45,20 @@ const API = 'http://localhost:8080/api';
                 <label>Titre de la formation <span class="req">*</span></label>
                 <input type="text" [(ngModel)]="form.titre" name="titre" placeholder="ex: Java Spring Boot" required>
               </div>
+            </div>
+            <div class="form-row">
             <div class="fg">
               <label>Domaine</label>
               <select [(ngModel)]="form.domaine" name="domaine">
                 <option [ngValue]="null">-- Choisir --</option>
                 <option *ngFor="let d of domaines" [ngValue]="d">{{ d.libelle }}</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Formateur</label>
+              <select [(ngModel)]="form.formateur" name="formateur">
+                <option [ngValue]="null">-- Choisir --</option>
+                <option *ngFor="let f of formateurs" [ngValue]="f">{{ f.nom }} {{ f.prenom }}</option>
               </select>
             </div>
           </div>
@@ -78,10 +87,6 @@ const API = 'http://localhost:8080/api';
 
           <div class="form-row">
             <div class="fg">
-              <label>Année</label>
-              <input type="number" [(ngModel)]="form.annee" name="annee">
-            </div>
-            <div class="fg">
               <label>Statut</label>
               <select [(ngModel)]="form.statut" name="statut">
                 <option value="PLANIFIEE">PLANIFIEE</option>
@@ -109,7 +114,7 @@ const API = 'http://localhost:8080/api';
         <table>
           <thead>
           <tr>
-            <th>Titre</th><th>Période</th><th>Budget</th><th>Domaine</th><th>Statut</th><th>Places</th><th>Actions</th><th>Détails</th>
+            <th>Titre</th><th>Période</th><th>Domaine</th><th>Formateur</th><th>Statut</th><th>Places</th><th>Actions</th><th>Détails</th>
           </tr>
           </thead>
           <tbody>
@@ -123,10 +128,16 @@ const API = 'http://localhost:8080/api';
                 <span class="p-date">{{ f.dateFin | date:'dd/MM/yy' }}</span>
               </div>
             </td>
-            <td>{{ f.budget | number:'1.0-0' }} TND</td>
             <td>
               <span class="domain-tag" *ngIf="f.domaine?.libelle">{{ f.domaine.libelle }}</span>
               <span class="none-tag" *ngIf="!f.domaine?.libelle">—</span>
+            </td>
+            <td>
+              <div class="formateur-cell" *ngIf="f.formateur">
+                <div class="f-mini-avatar">{{ f.formateur.nom.charAt(0) }}{{ f.formateur.prenom.charAt(0) }}</div>
+                <span>{{ f.formateur.nom }} {{ f.formateur.prenom }}</span>
+              </div>
+              <span class="none-tag" *ngIf="!f.formateur">Aucun</span>
             </td>
             <td><span class="badge" [class]="'b-'+f.statut?.toLowerCase()">{{ f.statut }}</span></td>
             <td>
@@ -163,28 +174,70 @@ const API = 'http://localhost:8080/api';
           <tr *ngIf="expandedId === f.id" class="expand-row">
             <td colspan="8">
               <div class="expand-content" [class.open]="expandedId === f.id">
-                <div class="participants-header">
-                  <div class="ph-left">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    <span>Participants inscrits : {{ participants.length }}</span>
-                  </div>
-                  <button class="btn-add-p" (click)="openAssignModal(f)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    Ajouter un participant
-                  </button>
-                </div>
-                <div *ngIf="loadingParticipants" class="expand-loading">Chargement des participants...</div>
-                <div *ngIf="!loadingParticipants && participants.length === 0" class="expand-empty">Aucun participant n'est encore inscrit à cette formation.</div>
-                <div class="participants-grid" *ngIf="!loadingParticipants && participants.length > 0">
-                  <div class="participant-card" *ngFor="let p of participants">
-                    <div class="p-avatar">{{ p.participant?.nom?.charAt(0) }}{{ p.participant?.prenom?.charAt(0) }}</div>
-                    <div class="p-info">
-                      <div class="p-name">{{ p.participant?.nom }} {{ p.participant?.prenom }}</div>
-                      <div class="p-struct">{{ p.participant?.structure?.libelle || 'Pas de structure' }}</div>
+                <div class="details-grid">
+                  <div class="details-section info-panel">
+                    <div class="section-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                      <span>Informations</span>
                     </div>
-                    <button class="btn-del-p" (click)="delInscription(p.id)" title="Désinscrire">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
+                    <div class="info-card">
+                      <div class="info-item">
+                        <span class="info-label">Budget</span>
+                        <span class="info-val">{{ f.budget | number:'1.0-0' }} TND</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">Année</span>
+                        <span class="info-val">{{ f.annee }}</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">Domaine</span>
+                        <span class="info-val">{{ f.domaine?.libelle || '—' }}</span>
+                      </div>
+                    </div>
+
+                    <div class="section-title mt">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <span>Formateur assigné</span>
+                    </div>
+                    <div class="assigned-formateur" *ngIf="f.formateur">
+                      <div class="f-avatar">{{ f.formateur.nom.charAt(0) }}{{ f.formateur.prenom.charAt(0) }}</div>
+                      <div class="f-info">
+                        <div class="f-name">{{ f.formateur.nom }} {{ f.formateur.prenom }}</div>
+                        <div class="f-email">{{ f.formateur.email }}</div>
+                        <div class="f-type-tag" [class.interne]="f.formateur.type === 'INTERNE'">{{ f.formateur.type }}</div>
+                      </div>
+                    </div>
+                    <div class="no-formateur" *ngIf="!f.formateur">
+                      <p>Aucun formateur assigné.</p>
+                      <button class="btn-assign-f" (click)="edit(f)">Assigner</button>
+                    </div>
+                  </div>
+
+                  <div class="details-section participants-section">
+                    <div class="participants-header">
+                      <div class="ph-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Participants inscrits : {{ participants.length }}</span>
+                      </div>
+                      <button class="btn-add-p" (click)="openAssignModal(f)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Ajouter un participant
+                      </button>
+                    </div>
+                    <div *ngIf="loadingParticipants" class="expand-loading">Chargement des participants...</div>
+                    <div *ngIf="!loadingParticipants && participants.length === 0" class="expand-empty">Aucun participant n'est encore inscrit à cette formation.</div>
+                    <div class="participants-grid" *ngIf="!loadingParticipants && participants.length > 0">
+                      <div class="participant-card" *ngFor="let p of participants">
+                        <div class="p-avatar">{{ p.participant?.nom?.charAt(0) }}{{ p.participant?.prenom?.charAt(0) }}</div>
+                        <div class="p-info">
+                          <div class="p-name">{{ p.participant?.nom }} {{ p.participant?.prenom }}</div>
+                          <div class="p-struct">{{ p.participant?.structure?.libelle || 'Pas de structure' }}</div>
+                        </div>
+                        <button class="btn-del-p" (click)="delInscription(p.id)" title="Désinscrire">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -353,6 +406,9 @@ const API = 'http://localhost:8080/api';
     .btn-quick-add svg { width: 14px; height: 14px; }
     .btn-quick-add:hover { background: #10b981; color: white; border-color: #10b981; }
 
+    .formateur-cell { display: flex; align-items: center; gap: 0.5rem; }
+    .f-mini-avatar { width: 24px; height: 24px; border-radius: 6px; background: #f1f5f9; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+
     /* Accordion styles */
     .places-badge {
       display: inline-flex; align-items: center; gap: 2px;
@@ -372,9 +428,32 @@ const API = 'http://localhost:8080/api';
     .expand-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); padding: 0 1.5rem; }
     .expand-content.open { max-height: 800px; padding: 1.5rem; }
     
+    .details-grid { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; }
+    .details-section { display: flex; flex-direction: column; }
+    .section-title { display: flex; align-items: center; gap: 0.6rem; color: #64748b; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+    .section-title.mt { margin-top: 1.5rem; }
+    .section-title svg { width: 14px; height: 14px; }
+
+    .info-card { background: #f8fafc; padding: 1rem; border-radius: 12px; border: 1px solid #eef2f6; display: flex; flex-direction: column; gap: 0.75rem; }
+    .info-item { display: flex; justify-content: space-between; align-items: center; }
+    .info-label { font-size: 0.75rem; color: #64748b; }
+    .info-val { font-size: 0.82rem; font-weight: 700; color: #1e293b; }
+
+    .assigned-formateur { display: flex; align-items: center; gap: 1rem; background: white; padding: 1rem; border-radius: 12px; border: 1px solid #eef2f6; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+    .f-avatar { width: 44px; height: 44px; border-radius: 10px; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; flex-shrink: 0; }
+    .f-name { font-size: 0.88rem; font-weight: 700; color: #1e293b; }
+    .f-email { font-size: 0.7rem; color: #64748b; margin: 1px 0 4px; }
+    .f-type-tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: 700; background: #f1f5f9; color: #64748b; text-transform: uppercase; }
+    .f-type-tag.interne { background: #dcfce7; color: #15803d; }
+    
+    .no-formateur { padding: 1.25rem; border: 1.5px dashed #e2e8f0; border-radius: 12px; text-align: center; background: #fafafa; }
+    .no-formateur p { font-size: 0.75rem; color: #94a3b8; margin: 0 0 0.75rem; }
+    .btn-assign-f { background: white; border: 1px solid #e2e8f0; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.7rem; font-weight: 600; cursor: pointer; color: #475569; transition: all 0.2s; }
+    .btn-assign-f:hover { background: #f8fafc; border-color: #cbd5e1; }
+
     .participants-header { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 1rem; }
-    .ph-left { display: flex; align-items: center; gap: 0.6rem; color: #10b981; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-    .ph-left svg { width: 16px; height: 16px; }
+    .ph-left { display: flex; align-items: center; gap: 0.6rem; color: #10b981; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ph-left svg { width: 14px; height: 14px; }
 
     .btn-add-p {
       background: white; border: 1px solid #d1fae5; color: #10b981;
@@ -385,21 +464,21 @@ const API = 'http://localhost:8080/api';
     .btn-add-p svg { width: 12px; height: 12px; }
     .btn-add-p:hover { background: #10b981; color: white; border-color: #10b981; }
     
-    .participants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-    .participant-card { display: flex; align-items: center; gap: 0.85rem; background: white; padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid #eef2f6; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
-    .p-avatar { width: 34px; height: 34px; border-radius: 10px; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
-    .p-name { font-size: 0.85rem; font-weight: 600; color: #1e293b; }
-    .p-struct { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
+    .participants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.75rem; }
+    .participant-card { display: flex; align-items: center; gap: 0.75rem; background: white; padding: 0.6rem 0.85rem; border-radius: 12px; border: 1px solid #eef2f6; box-shadow: 0 2px 4px rgba(0,0,0,0.01); }
+    .p-avatar { width: 32px; height: 32px; border-radius: 8px; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+    .p-name { font-size: 0.8rem; font-weight: 600; color: #1e293b; }
+    .p-struct { font-size: 0.68rem; color: #94a3b8; margin-top: 1px; }
     
     .btn-del-p {
       width: 24px; height: 24px; border-radius: 6px; border: none; background: transparent;
-      color: #94a3b8; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: #cbd5e1; cursor: pointer; display: flex; align-items: center; justify-content: center;
       margin-left: auto; transition: all 0.2s;
     }
     .btn-del-p svg { width: 12px; height: 12px; }
     .btn-del-p:hover { background: #fee2e2; color: #ef4444; }
     
-    .expand-loading, .expand-empty { padding: 2rem; text-align: center; color: #94a3b8; font-size: 0.85rem; font-style: italic; }
+    .expand-loading, .expand-empty { padding: 2rem; text-align: center; color: #94a3b8; font-size: 0.82rem; font-style: italic; }
 
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
@@ -456,22 +535,24 @@ const API = 'http://localhost:8080/api';
 export class FormationsComponent implements OnInit {
   formations: any[] = [];
   domaines: any[] = [];
+  formateurs: any[] = [];
   allParticipants: any[] = [];
   showForm = false; editMode = false; q = '';
   showAssignModal = false; selectedParticipantId: number | null = null; currentFormation: any = null;
   expandedId: number | null = null; loadingParticipants = false;
   participants: any[] = [];
-  form: any = { titre:'', annee: new Date().getFullYear(), duree:1, budget:0, statut:'PLANIFIEE', domaine:null, dateDebut:'', dateFin:'', nbPlaces:20 };
+  form: any = { titre:'', annee: new Date().getFullYear(), duree:1, budget:0, statut:'PLANIFIEE', domaine:null, formateur:null, dateDebut:'', dateFin:'', nbPlaces:20 };
 
   constructor(private http: HttpClient) {}
   ngOnInit() { 
     this.load(); 
     this.http.get<any[]>(`${API}/domaines`).subscribe(d => this.domaines = d);
+    this.http.get<any[]>(`${API}/formateurs`).subscribe(d => this.formateurs = d);
     this.http.get<any[]>(`${API}/participants`).subscribe(d => this.allParticipants = d);
   }
   load() { this.http.get<any[]>(`${API}/formations`).subscribe(d => this.formations = d); }
   filtered() { return this.q ? this.formations.filter(f => (f.titre+(f.domaine?.libelle||'')).toLowerCase().includes(this.q.toLowerCase())) : this.formations; }
-  openNew() { this.editMode = false; this.form = { titre:'', annee: new Date().getFullYear(), duree:1, budget:0, statut:'PLANIFIEE', domaine:null, dateDebut:'', dateFin:'', nbPlaces:20 }; this.showForm = true; }
+  openNew() { this.editMode = false; this.form = { titre:'', annee: new Date().getFullYear(), duree:1, budget:0, statut:'PLANIFIEE', domaine:null, formateur:null, dateDebut:'', dateFin:'', nbPlaces:20 }; this.showForm = true; }
   edit(f: any) { 
     this.form = {...f}; 
     // Convertir les dates pour l'input date
@@ -481,6 +562,9 @@ export class FormationsComponent implements OnInit {
     this.showForm = true; 
   }
   save() { 
+    if (this.form.dateDebut) {
+      this.form.annee = new Date(this.form.dateDebut).getFullYear();
+    }
     const req = this.editMode ? this.http.put(`${API}/formations`, this.form) : this.http.post(`${API}/formations`, this.form);
     req.subscribe({
       next: () => { this.load(); this.closeForm(); },

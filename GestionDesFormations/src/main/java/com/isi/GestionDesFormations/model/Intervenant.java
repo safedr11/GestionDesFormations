@@ -10,5 +10,5 @@ public abstract class Intervenant {
     private String nom;
     private String prenom;
     private String email;
-    private int tel;
+    private Integer tel;
 }

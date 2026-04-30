@@ -130,9 +130,6 @@ GestionDesFormations/
 │   │   ├── java/com/isi/GestionDesFormations/
 │   │   │   ├── GestionDesFormationsApplication.java  # Point d'entrée principal
 │   │   │   ├── controller/                            # Contrôleurs REST
-│   │   │   ├── DTO/                                   # Objets de transfert de données
-│   │   │   │   ├── FormationDTO.java
-│   │   │   │   └── UtilisateurDTO.java
 │   │   │   ├── model/                                 # Classes d'entités
 │   │   │   │   ├── Formation.java
 │   │   │   │   ├── Utilisateur.java
@@ -160,9 +157,6 @@ GestionDesFormations/
 │   └── test/
 │       └── java/com/isi/GestionDesFormations/
 │           ├── GestionDesFormationsApplicationTests.java
-│           ├── controller/
-│           └── security/
-│               └── SecurityTest.java
 ├── docker-compose.yml                                 # Configuration Docker
 ├── pom.xml                                             # Configuration Maven
 └── README.md                                           # Ce fichier
