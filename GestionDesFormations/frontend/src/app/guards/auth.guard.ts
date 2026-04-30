@@ -25,3 +25,11 @@ export const responsableGuard: CanActivateFn = (route, state) => {
   router.navigate(['/']);
   return false;
 };
+
+export const simpleUserGuard: CanActivateFn = (route, state) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (auth.isSimpleUser()) return true;
+  router.navigate(['/']);
+  return false;
+};

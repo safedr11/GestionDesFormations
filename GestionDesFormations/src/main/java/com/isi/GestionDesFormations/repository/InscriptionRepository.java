@@ -7,4 +7,6 @@ import java.util.List;
 public interface InscriptionRepository extends JpaRepository<Inscription, Long> {
     List<Inscription> findByParticipantId(Integer participantId);
     List<Inscription> findByFormationId(Long formationId);
+    long countByFormationId(Long formationId);
+    boolean existsByParticipantIdAndFormationId(Integer participantId, Long formationId);
 }

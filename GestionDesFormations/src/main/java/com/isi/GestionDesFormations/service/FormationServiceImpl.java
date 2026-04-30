@@ -2,8 +2,11 @@ package com.isi.GestionDesFormations.service;
 
 import com.isi.GestionDesFormations.model.Formation;
 import com.isi.GestionDesFormations.repository.FormationRepository;
+import com.isi.GestionDesFormations.repository.InscriptionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
@@ -11,19 +14,43 @@ public class FormationServiceImpl implements FormationService {
     @Autowired
     private FormationRepository repository;
 
+    @Autowired
+    private InscriptionRepository inscriptionRepository;
+
+    private void validateStatut(Formation entity) {
+        if (entity.getStatut() == com.isi.GestionDesFormations.model.Etat.EN_COURS || 
+            entity.getStatut() == com.isi.GestionDesFormations.model.Etat.TERMINEE) {
+            long count = 0;
+            if (entity.getId() != null) {
+                count = inscriptionRepository.countByFormationId(entity.getId());
+            }
+            if (count < 4) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Une formation ne peut être EN_COURS ou TERMINEE que si elle a au moins 4 participants.");
+            }
+        }
+    }
+
     @Override
     public Formation addFormation(Formation entity) {
+        validateStatut(entity);
         return repository.save(entity);
     }
 
     @Override
     public Formation consultFormation(Long id) {
-        return repository.findById(id).orElse(null);
+        Formation f = repository.findById(id).orElse(null);
+        if (f != null) {
+            f.setInscriptionsCount(inscriptionRepository.countByFormationId(f.getId()));
+        }
+        return f;
     }
 
     @Override
     public Formation updateFormation(Formation entity) {
-        return repository.save(entity);
+        validateStatut(entity);
+        Formation saved = repository.save(entity);
+        saved.setInscriptionsCount(inscriptionRepository.countByFormationId(saved.getId()));
+        return saved;
     }
 
     @Override
@@ -33,6 +60,8 @@ public class FormationServiceImpl implements FormationService {
 
     @Override
     public List<Formation> getAllFormations() {
-        return repository.findAll();
+        List<Formation> list = repository.findAll();
+        list.forEach(f -> f.setInscriptionsCount(inscriptionRepository.countByFormationId(f.getId())));
+        return list;
     }
 }

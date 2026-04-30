@@ -10,9 +10,27 @@ import java.util.List;
 public class InscriptionServiceImpl implements InscriptionService {
     @Autowired
     private InscriptionRepository repository;
+    
+    @Autowired
+    private com.isi.GestionDesFormations.repository.FormationRepository formationRepository;
 
     @Override
     public Inscription addInscription(Inscription entity) {
+        if (entity.getParticipant() != null && entity.getFormation() != null) {
+            // 1. Vérifier si déjà inscrit
+            if (repository.existsByParticipantIdAndFormationId(entity.getParticipant().getId(), entity.getFormation().getId())) {
+                throw new RuntimeException("Ce participant est déjà inscrit à cette formation.");
+            }
+            
+            // 2. Vérifier la capacité (nbPlaces)
+            com.isi.GestionDesFormations.model.Formation formation = formationRepository.findById(entity.getFormation().getId())
+                .orElseThrow(() -> new RuntimeException("Formation non trouvée"));
+            
+            long currentInscriptions = repository.countByFormationId(formation.getId());
+            if (formation.getNbPlaces() > 0 && currentInscriptions >= formation.getNbPlaces()) {
+                throw new RuntimeException("La capacité maximale de cette formation est atteinte (" + formation.getNbPlaces() + " places).");
+            }
+        }
         return repository.save(entity);
     }
 

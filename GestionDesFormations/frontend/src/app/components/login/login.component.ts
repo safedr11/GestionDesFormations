@@ -88,7 +88,7 @@ import { AuthService } from '../../services/auth.service';
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
+      background: #f8fafc;
       position: relative;
       overflow: hidden;
     }
@@ -97,7 +97,7 @@ import { AuthService } from '../../services/auth.service';
       position: absolute;
       width: 600px; height: 600px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
       top: -100px; left: -100px;
       pointer-events: none;
     }
@@ -106,18 +106,18 @@ import { AuthService } from '../../services/auth.service';
       position: absolute;
       width: 400px; height: 400px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(124,58,237,0.13) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
       bottom: -80px; right: -80px;
       pointer-events: none;
     }
 
     .login-card {
-      background: #1e293b;
+      background: white;
       border-radius: 24px;
       padding: 2.75rem 2.5rem 2.25rem;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.07);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.02);
       position: relative;
       z-index: 1;
       animation: fadeUp 0.5s ease;
@@ -138,12 +138,10 @@ import { AuthService } from '../../services/auth.service';
     .logo-ring {
       width: 64px; height: 64px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.1rem;
-      box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 10px 25px rgba(16,185,129,0.2);
     }
 
     .logo-ring svg { width: 30px; height: 30px; }
@@ -151,7 +149,7 @@ import { AuthService } from '../../services/auth.service';
     .login-header h1 {
       font-size: 1.35rem;
       font-weight: 700;
-      color: #f1f5f9;
+      color: #1e293b;
       letter-spacing: -0.02em;
       margin: 0;
     }
@@ -164,7 +162,7 @@ import { AuthService } from '../../services/auth.service';
 
     .divider {
       height: 1px;
-      background: rgba(255,255,255,0.06);
+      background: #f1f5f9;
       margin-bottom: 1.75rem;
     }
 
@@ -174,7 +172,7 @@ import { AuthService } from '../../services/auth.service';
       display: block;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #94a3b8;
+      color: #64748b;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       margin-bottom: 0.5rem;
@@ -183,28 +181,29 @@ import { AuthService } from '../../services/auth.service';
     .input-wrapper {
       display: flex;
       align-items: center;
-      background: #0f172a;
-      border: 1.5px solid rgba(255,255,255,0.08);
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
       border-radius: 12px;
       overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s;
     }
 
     .input-wrapper:focus-within {
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.18);
+      border-color: #10b981;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
     }
 
     .input-icon {
       padding: 0 0.9rem;
       display: flex;
       align-items: center;
-      color: #475569;
+      color: #94a3b8;
       flex-shrink: 0;
       transition: color 0.2s;
     }
 
-    .input-wrapper:focus-within .input-icon { color: #818cf8; }
+    .input-wrapper:focus-within .input-icon { color: #10b981; }
 
     .input-icon svg {
       width: 17px; height: 17px;
@@ -219,18 +218,18 @@ import { AuthService } from '../../services/auth.service';
       padding: 0.82rem 0.75rem 0.82rem 0;
       font-size: 0.92rem;
       font-family: 'Sora', sans-serif;
-      color: #e2e8f0;
+      color: #1e293b;
     }
 
-    .input-wrapper input::placeholder { color: #334155; }
+    .input-wrapper input::placeholder { color: #94a3b8; }
 
     .error-msg {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(220,38,38,0.1);
-      border: 1px solid rgba(220,38,38,0.25);
-      color: #f87171;
+      background: #fef2f2;
+      border: 1px solid #fee2e2;
+      color: #ef4444;
       padding: 0.7rem 0.9rem;
       border-radius: 10px;
       margin-bottom: 1rem;
@@ -243,7 +242,7 @@ import { AuthService } from '../../services/auth.service';
     .btn-login {
       width: 100%;
       padding: 0.87rem;
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: white;
       border: none;
       border-radius: 12px;
@@ -256,8 +255,8 @@ import { AuthService } from '../../services/auth.service';
       justify-content: center;
       gap: 0.5rem;
       letter-spacing: 0.01em;
-      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 6px 20px rgba(99,102,241,0.3);
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(16,185,129,0.25);
       margin-top: 0.5rem;
     }
 
@@ -266,7 +265,7 @@ import { AuthService } from '../../services/auth.service';
     .btn-login:hover {
       opacity: 0.92;
       transform: translateY(-1px);
-      box-shadow: 0 10px 28px rgba(99,102,241,0.4);
+      box-shadow: 0 8px 20px rgba(16,185,129,0.3);
     }
 
     .btn-login:active { transform: translateY(0); }
@@ -280,9 +279,10 @@ import { AuthService } from '../../services/auth.service';
     .footer-note {
       text-align: center;
       margin-top: 1.5rem;
-      color: #334155;
+      color: #94a3b8;
       font-size: 0.75rem;
     }
+
   `]
 })
 export class LoginComponent {

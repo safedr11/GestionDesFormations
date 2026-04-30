@@ -50,5 +50,5 @@ export class AuthService {
 
   isAdmin(): boolean { return this.getRole() === 'ADMIN'; }
   isResponsable(): boolean { return ['ADMIN', 'RESPONSABLE'].includes(this.getRole()); }
-  isUser(): boolean { return ['ADMIN', 'RESPONSABLE', 'USER'].includes(this.getRole()); }
+  isSimpleUser(): boolean { return ['ADMIN', 'USER'].includes(this.getRole()); }
 }

@@ -1,4 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --primary: #10b981;
+  --primary-hover: #059669;
+  --accent: #047857;
+  --danger: #ef4444;
+  --success: #059669;
+  --warning: #f59e0b;
+}
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -7,11 +23,13 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+  font-family: 'Sora', 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a { text-decoration: none; color: inherit; }
-button { font-family: 'Inter', sans-serif; }
-input, select, textarea { font-family: 'Inter', sans-serif; }
+button { font-family: 'Sora', sans-serif; }
+input, select, textarea { font-family: 'Sora', sans-serif; }

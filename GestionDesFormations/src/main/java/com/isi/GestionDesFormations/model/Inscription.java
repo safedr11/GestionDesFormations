@@ -6,7 +6,7 @@ import java.util.Date;
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Inscription {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     @ManyToOne
     @JoinColumn(name="participant_id")
     private Participant participant;
