@@ -616,9 +616,6 @@ mvn clean install -U  # Force update
 3. Poussez vers la branche : `git push origin feature/ma-fonctionnalite`
 4. Créez une Pull Request
 
-## Licence
-
-Ce projet est sous licence [Préciser la licence].
 
 ## Support
 
