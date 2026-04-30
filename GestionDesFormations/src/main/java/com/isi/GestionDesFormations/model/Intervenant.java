@@ -1,24 +1,14 @@
 package com.isi.GestionDesFormations.model;
 import jakarta.persistence.*;
 import lombok.*;
-
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
 @Entity
-@Table(name="Intervenant")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-public class Intervenant {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long idIntervenant;
-    @Column(nullable = false)
+@Inheritance(strategy = InheritanceType.JOINED)
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+public abstract class Intervenant {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String nom;
-    @Column(nullable = false)
     private String prenom;
-    @Column(nullable = false)
     private String email;
-    @Column(nullable = false)
-    private long tel;
+    private int tel;
 }
